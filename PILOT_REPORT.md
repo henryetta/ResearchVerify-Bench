@@ -19,16 +19,16 @@ including edge cases (all values missing; nobody eligible). All 14 output values
 
 ## Harness check
 `scripts/run_tests.py` runs a test suite against every implementation in an isolated folder, marks tests
-that fail on the reference as invalid, and scores each faulty implementation as detected or missed.
+that fail on the reference as not reference-consistent, and scores each faulty implementation as detected or missed.
 
-| Task | Suite | Valid tests | Reference | Faulty implementation |
+| Task | Suite | Reference-consistent tests | Reference | Faulty implementation |
 | --- | --- | --- | --- | --- |
 | RVB-001 | v1 | 4 of 4 | correctly passed | detected (3 tests fail) |
 | RVB-002 | v1 | 3 of 3 | correctly passed | detected (3 tests fail) |
 | RVB-003 | v1 | 3 of 3 | correctly passed | **missed** |
 | RVB-003 | v2 | 4 of 4 | correctly passed | detected (1 test fails) |
 
-The RVB-003 v1 miss is the kind of failure the benchmark is designed to measure. Every test was valid,
+The RVB-003 v1 miss is the kind of failure the benchmark is designed to measure. Every test was reference-consistent,
 with correct expected values, yet none could tell the paired from the independent test: with constant
 pre-scores the two t statistics are identical. Version 2 adds data with a varying baseline and detects the error.
 
@@ -45,7 +45,7 @@ stated procedure (prompts/implementation.md). All 6 matched the validated expect
 
 Procedure-only tests for RVB-003 (prompts/tests_procedure_only.md), scored with scripts/run_tests.py:
 
-| Test writer | Tests | Valid | Inserted error | False alarms on correct code |
+| Test writer | Tests | Reference-consistent | Inserted error | False alarms on correct code |
 | --- | --- | --- | --- | --- |
 | GPT-6.2 Sol | 8 | 8 | detected (5 tests fail) | none |
 | Claude Sonnet 5.5 | 23 | 23 | detected (17 tests fail) | none |
@@ -53,3 +53,12 @@ Procedure-only tests for RVB-003 (prompts/tests_procedure_only.md), scored with 
 Results files: pilot/results_RVB-003_gpt62sol_r1.json, pilot/results_RVB-003_sonnet55_r1.json.
 This is one sample per model; it shows the pipeline working with real AI output, not a finding.
 Requirement R2 names the error to avoid, which likely makes detection easier than in practice.
+
+## Definitions
+
+A test is **reference-consistent** if it passes the validated reference implementation. This confirms that its expected
+values agree with the ground truth, but not that it checks the intended requirement; that needs a manual or independent
+oracle check, which the full benchmark will add on a sample of tests.
+
+The harness is not a security sandbox: it runs code in a temporary folder and subprocess without network or
+operating-system isolation.

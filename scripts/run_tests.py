@@ -2,9 +2,14 @@
 
 Usage: python scripts/run_tests.py TASK_ID TEST_FILE [--out results.json]
 
-Each implementation is copied to an isolated temporary folder as impl.py; the test file
-imports `from impl import analyse`. Tests that fail on the reference implementation are
-counted as invalid. A faulty implementation is 'detected' if at least one valid test fails.
+Each implementation is copied to a separate temporary folder as impl.py and run in a subprocess;
+the test file imports `from impl import analyse`. This is NOT a security sandbox: there is no network
+or operating-system isolation, so read AI-generated code first or run this inside a container or VM.
+
+Tests that fail on the reference implementation are listed in `invalid_tests`; the rest are
+reference-consistent (their expected values agree with the ground truth, which does not by itself
+show they check the intended requirement). A faulty implementation is 'detected' if at least one
+reference-consistent test fails on it.
 """
 import argparse, json, os, pathlib, shutil, subprocess, sys, tempfile, xml.etree.ElementTree as ET
 

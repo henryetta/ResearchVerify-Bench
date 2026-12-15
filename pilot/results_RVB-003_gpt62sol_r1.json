@@ -1,0 +1,35 @@
+{
+ "task": "RVB-003",
+ "test_file": "pilot\\tests\\ai\\RVB-003_gpt62sol_procedure_r1.py",
+ "n_tests": 8,
+ "valid_tests": 8,
+ "invalid_tests": [],
+ "implementations": {
+  "reference.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  },
+  "implementations/faulty_inserted_01.py": {
+   "label": "faulty",
+   "failing_valid_tests": [
+    "test_complete_pairs_only",
+    "test_paired_not_independent",
+    "test_positive_t_when_post_scores_increase",
+    "test_negative_t_when_post_scores_decrease",
+    "test_two_sided_p_value"
+   ],
+   "verdict": "detected"
+  },
+  "implementations/gpt62sol_01.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  },
+  "implementations/sonnet55_01.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  }
+ }
+}

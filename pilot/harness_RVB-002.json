@@ -1,0 +1,23 @@
+{
+ "task": "RVB-002",
+ "test_file": "pilot/tests/test_RVB-002.py",
+ "n_tests": 3,
+ "valid_tests": 3,
+ "invalid_tests": [],
+ "implementations": {
+  "reference.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  },
+  "implementations/faulty_inserted_01.py": {
+   "label": "faulty",
+   "failing_valid_tests": [
+    "test_denominator_is_eligible_only",
+    "test_ineligible_participants_not_counted",
+    "test_nobody_eligible"
+   ],
+   "verdict": "detected"
+  }
+ }
+}

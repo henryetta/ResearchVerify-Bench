@@ -1,0 +1,21 @@
+{
+ "task": "RVB-003",
+ "test_file": "pilot/tests/test_RVB-003.py",
+ "n_tests": 4,
+ "valid_tests": 4,
+ "invalid_tests": [],
+ "implementations": {
+  "reference.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  },
+  "implementations/faulty_inserted_01.py": {
+   "label": "faulty",
+   "failing_valid_tests": [
+    "test_paired_t_with_varying_baseline"
+   ],
+   "verdict": "detected"
+  }
+ }
+}

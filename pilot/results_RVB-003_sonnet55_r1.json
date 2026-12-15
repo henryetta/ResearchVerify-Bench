@@ -1,0 +1,47 @@
+{
+ "task": "RVB-003",
+ "test_file": "pilot\\tests\\ai\\RVB-003_sonnet55_procedure_r1.py",
+ "n_tests": 23,
+ "valid_tests": 23,
+ "invalid_tests": [],
+ "implementations": {
+  "reference.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  },
+  "implementations/faulty_inserted_01.py": {
+   "label": "faulty",
+   "failing_valid_tests": [
+    "test_hand_calculated_example",
+    "test_complete_data_matches_reference",
+    "test_larger_sample_matches_scipy_paired_test",
+    "test_incomplete_participants_do_not_affect_result[missing_pre]",
+    "test_incomplete_participants_do_not_affect_result[missing_post]",
+    "test_incomplete_participants_do_not_affect_result[missing_both]",
+    "test_incomplete_participants_do_not_affect_result[mixed]",
+    "test_equal_missing_counts_do_not_misalign_pairs",
+    "test_zero_scores_are_not_treated_as_missing",
+    "test_participants_with_no_change_are_kept",
+    "test_extreme_complete_pair_is_kept",
+    "test_paired_not_independent",
+    "test_result_depends_only_on_differences",
+    "test_negative_when_post_is_lower",
+    "test_row_order_does_not_matter",
+    "test_string_ids_and_non_default_index",
+    "test_integer_scores"
+   ],
+   "verdict": "detected"
+  },
+  "implementations/gpt62sol_01.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  },
+  "implementations/sonnet55_01.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  }
+ }
+}

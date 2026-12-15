@@ -1,0 +1,14 @@
+{
+ "main.csv": {
+  "rate": 0.5,
+  "n_eligible": 6,
+  "n_participated": 3,
+  "hand_check": "eligible: P01,P02,P04,P06,P08,P09 = 6; of these participated: P01,P04,P08 = 3; 3/6 = 0.5 (P05 participated but is ineligible)"
+ },
+ "none_eligible.csv": {
+  "rate": "NaN",
+  "n_eligible": 0,
+  "n_participated": 0,
+  "hand_check": "no eligible rows"
+ }
+}

@@ -1,0 +1,8 @@
+{"task": "RVB-002",
+ "implementations": {
+  "reference.py": {"label": "correct", "origin": "hand-written reference"},
+  "implementations/faulty_inserted_01.py": {"label": "faulty", "origin": "inserted (hand-written for pilot)",
+     "error_category": "denominators and rates", "violates": ["R1", "R3"],
+     "description": "Rate divides eligible participants by all rows instead of eligible rows."},
+  "implementations/gpt62sol_01.py": {"label": "correct", "origin": "GPT-6.2 Sol, 2026-12-15, sample 1"},
+  "implementations/sonnet55_01.py": {"label": "correct", "origin": "Claude Sonnet 5.5, 2026-12-15, sample 1"}}}

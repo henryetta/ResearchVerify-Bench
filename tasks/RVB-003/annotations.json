@@ -1,0 +1,8 @@
+{"task": "RVB-003",
+ "implementations": {
+  "reference.py": {"label": "correct", "origin": "hand-written reference"},
+  "implementations/faulty_inserted_01.py": {"label": "faulty", "origin": "inserted (hand-written for pilot)",
+     "error_category": "choice of statistical procedure", "violates": ["R2"],
+     "description": "Independent-samples t-test applied to paired data; mean difference and n are still correct, so only t and p reveal the error."},
+  "implementations/gpt62sol_01.py": {"label": "correct", "origin": "GPT-6.2 Sol, 2026-12-15, sample 1"},
+  "implementations/sonnet55_01.py": {"label": "correct", "origin": "Claude Sonnet 5.5, 2026-12-15, sample 1"}}}

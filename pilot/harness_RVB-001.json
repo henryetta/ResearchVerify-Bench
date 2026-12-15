@@ -1,0 +1,23 @@
+{
+ "task": "RVB-001",
+ "test_file": "pilot/tests/test_RVB-001.py",
+ "n_tests": 4,
+ "valid_tests": 4,
+ "invalid_tests": [],
+ "implementations": {
+  "reference.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  },
+  "implementations/faulty_inserted_01.py": {
+   "label": "faulty",
+   "failing_valid_tests": [
+    "test_missing_excluded_from_mean",
+    "test_n_counts_non_missing_only",
+    "test_all_missing_gives_nan_and_zero"
+   ],
+   "verdict": "detected"
+  }
+ }
+}

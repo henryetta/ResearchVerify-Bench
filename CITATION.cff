@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "ResearchVerify-Bench (pilot): a benchmark for evaluating whether AI-generated tests detect methodological errors in research software"
+authors:
+  - family-names: Giwa
+    given-names: Osaruiyobo Henrietta
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/YOUR-USERNAME/ResearchVerify-Bench"

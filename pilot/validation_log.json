@@ -1,0 +1,121 @@
+{
+ "tolerance": 1e-09,
+ "tasks": {
+  "RVB-001": {
+   "main.csv": {
+    "hand_check": "(4+6+8+2)/4 = 20/4 = 5.0; 4 non-missing scores",
+    "checks": {
+     "mean": {
+      "python": 5.0,
+      "R": 5.0,
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "n": {
+      "python": 4,
+      "R": 4.0,
+      "python_equals_R": true,
+      "matches_recorded": true
+     }
+    }
+   },
+   "all_missing.csv": {
+    "hand_check": "no non-missing scores",
+    "checks": {
+     "mean": {
+      "python": "NaN",
+      "R": "NaN",
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "n": {
+      "python": 0,
+      "R": 0.0,
+      "python_equals_R": true,
+      "matches_recorded": true
+     }
+    }
+   }
+  },
+  "RVB-002": {
+   "main.csv": {
+    "hand_check": "eligible: P01,P02,P04,P06,P08,P09 = 6; of these participated: P01,P04,P08 = 3; 3/6 = 0.5 (P05 participated but is ineligible)",
+    "checks": {
+     "rate": {
+      "python": 0.5,
+      "R": 0.5,
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "n_eligible": {
+      "python": 6,
+      "R": 6.0,
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "n_participated": {
+      "python": 3,
+      "R": 3.0,
+      "python_equals_R": true,
+      "matches_recorded": true
+     }
+    }
+   },
+   "none_eligible.csv": {
+    "hand_check": "no eligible rows",
+    "checks": {
+     "rate": {
+      "python": "NaN",
+      "R": "NaN",
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "n_eligible": {
+      "python": 0,
+      "R": 0.0,
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "n_participated": {
+      "python": 0,
+      "R": 0.0,
+      "python_equals_R": true,
+      "matches_recorded": true
+     }
+    }
+   }
+  },
+  "RVB-003": {
+   "main.csv": {
+    "hand_check": "differences 2,1,2,1,1,3,1; sum 11; mean 11/7; P08 excluded (post missing). t and p filled by validation (Python and R must agree).",
+    "checks": {
+     "mean_difference": {
+      "python": 1.5714285714285714,
+      "R": 1.5714285714285714,
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "t": {
+      "python": 5.284229075567876,
+      "R": 5.284229075567875,
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "p": {
+      "python": 0.0018576725942547124,
+      "R": 0.001857672594254713,
+      "python_equals_R": true,
+      "matches_recorded": true
+     },
+     "n_pairs": {
+      "python": 7,
+      "R": 7.0,
+      "python_equals_R": true,
+      "matches_recorded": true
+     }
+    }
+   }
+  }
+ },
+ "all_agree": true
+}

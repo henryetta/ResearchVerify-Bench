@@ -1,0 +1,9 @@
+{
+ "main.csv": {
+  "mean_difference": 1.5714285714285714,
+  "n_pairs": 7,
+  "t": 5.284229075567876,
+  "p": 0.001857672594254712,
+  "hand_check": "differences 2,1,2,1,1,3,1; sum 11; mean 11/7; P08 excluded (post missing). t and p filled by validation (Python and R must agree)."
+ }
+}

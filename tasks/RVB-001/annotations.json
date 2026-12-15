@@ -1,0 +1,8 @@
+{"task": "RVB-001",
+ "implementations": {
+  "reference.py": {"label": "correct", "origin": "hand-written reference"},
+  "implementations/faulty_inserted_01.py": {"label": "faulty", "origin": "inserted (hand-written for pilot)",
+     "error_category": "missing-data handling", "violates": ["R1", "R2"],
+     "description": "Missing scores replaced with 0 before averaging; n counts all rows."},
+  "implementations/gpt62sol_01.py": {"label": "correct", "origin": "GPT-6.2 Sol, 2026-12-15, sample 1"},
+  "implementations/sonnet55_01.py": {"label": "correct", "origin": "Claude Sonnet 5.5, 2026-12-15, sample 1"}}}

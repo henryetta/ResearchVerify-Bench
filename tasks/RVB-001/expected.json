@@ -1,0 +1,12 @@
+{
+ "main.csv": {
+  "mean": 5.0,
+  "n": 4,
+  "hand_check": "(4+6+8+2)/4 = 20/4 = 5.0; 4 non-missing scores"
+ },
+ "all_missing.csv": {
+  "mean": "NaN",
+  "n": 0,
+  "hand_check": "no non-missing scores"
+ }
+}

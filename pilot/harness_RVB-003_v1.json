@@ -1,0 +1,19 @@
+{
+ "task": "RVB-003",
+ "test_file": "pilot/tests/test_RVB-003_v1.py",
+ "n_tests": 3,
+ "valid_tests": 3,
+ "invalid_tests": [],
+ "implementations": {
+  "reference.py": {
+   "label": "correct",
+   "failing_valid_tests": [],
+   "verdict": "correctly passed"
+  },
+  "implementations/faulty_inserted_01.py": {
+   "label": "faulty",
+   "failing_valid_tests": [],
+   "verdict": "missed"
+  }
+ }
+}

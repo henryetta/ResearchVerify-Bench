@@ -19,10 +19,10 @@ model families, a 2 × 2 experiment on implementation access and model-family se
 - **A valid test suite can still miss an error:** an author-written suite for RVB-003, with correct expected values,
   missed the inserted error because its data could not tell a paired from an independent t-test. A revised suite caught it.
 - **First run with real AI output (15 December 2026):** GPT-6.2 Sol and Claude Sonnet 5.5 each wrote correct
-  implementations of all three tasks. Procedure-only test suites from both models (8 and 23 tests, all valid)
+  implementations of all three tasks. Procedure-only test suites from both models (8 and 23 tests, all reference-consistent)
   detected the inserted RVB-003 error with no false alarms.
 
-Details: [`pilot/PILOT_REPORT.md`](pilot/PILOT_REPORT.md).
+Details: [`PILOT_REPORT.md`](PILOT_REPORT.md).
 
 ## Quick start
 
@@ -64,9 +64,12 @@ pilot/                  validation log, demonstration and AI-generated test suit
 2. Label an implementation: `python scripts/label_implementation.py RVB-001 tasks/RVB-001/implementations/<file>.py`,
    then record it in the task's `annotations.json` with model name, version and date.
 3. Score a test suite: `python scripts/run_tests.py RVB-001 <test_file>.py --out pilot/<results>.json`.
-   Tests that fail on the reference are reported as invalid.
+   Tests that fail on the reference implementation are reported as not reference-consistent (`invalid_tests` in the output).
+   Passing the reference shows a test is consistent with the ground truth; it does not by itself show that the test checks the right requirement.
 
-Implementations run in a temporary folder, but they are still untrusted code: run them only through the harness.
+**Security:** the harness is not a sandbox. It runs each implementation and test file in a separate temporary folder
+and subprocess, with no network, file-system or operating-system isolation. Read AI-generated code before running it,
+or run the harness inside a container or virtual machine.
 
 ## Limitations
 
